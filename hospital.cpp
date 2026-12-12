@@ -121,3 +121,100 @@ void printQueue(Queue Q) {
 }
 
 
+
+
+/* PRIMITIF MULTI LINKED LIST (RUANGAN) */
+
+void createListRuangan(ListRuangan &L) {
+    L.first = nullptr;
+}
+
+bool isEmptyListRuangan(ListRuangan L) {
+    return L.first == nullptr;
+}
+
+adrRuangan allocateRuangan(Ruangan x) {
+    adrRuangan R = new elmRuangan;
+    R->info = x;
+    createQueue(R->ditangani);
+    createQueue(R->antrian);
+    R->next = nullptr;
+    return R;
+}
+
+void deallocateRuangan(adrRuangan &R) {
+    delete R;
+    R = nullptr;
+}
+
+void insertLastRuangan(ListRuangan &L, adrRuangan R) {
+    if (isEmptyListRuangan(L)) {
+        L.first = R;
+    } else {
+        adrRuangan Q = L.first;
+        while (Q->next != nullptr) {
+            Q = Q->next;
+        }
+        Q->next = R;
+    }
+}
+
+adrRuangan findRuangan(ListRuangan L, int idRuang) {
+    adrRuangan R = L.first;
+    while (R != nullptr) {
+        if (R->info.idRuang == idRuang) {
+            return R;
+        }
+        R = R->next;
+    }
+    return nullptr;
+}
+
+adrRuangan deleteRuangan(ListRuangan &L, int idRuang) {
+    if (isEmptyListRuangan(L)) {
+        return nullptr;
+    }
+    adrRuangan R = L.first;
+    if (R->info.idRuang == idRuang) {
+        L.first = R->next;
+        R->next = nullptr;
+        return R;
+    }
+    while (R->next != nullptr && R->next->info.idRuang != idRuang) {
+        R = R->next;
+    }
+    if (R->next == nullptr) {
+        return nullptr;
+    }
+    adrRuangan target = R->next;
+    R->next = target->next;
+    target->next = nullptr;
+    return target;
+}
+
+void printRuangan(adrRuangan R) {
+    cout << "[" << R->info.idRuang << "] " << R->info.nama
+         << " (" << R->info.tipe << ")"
+         << " | Ditangani " << countQueue(R->ditangani) << "/" << R->info.kapasitas
+         << " | Antrian " << countQueue(R->antrian)
+         << " | Selesai " << R->info.totalSelesai << endl;
+    cout << "    Ditangani : ";
+    printQueue(R->ditangani);
+    cout << endl;
+    cout << "    Antrian   : ";
+    printQueue(R->antrian);
+    cout << endl;
+}
+
+void printAllRuangan(ListRuangan L) {
+    if (isEmptyListRuangan(L)) {
+        cout << "Belum ada ruangan." << endl;
+        return;
+    }
+    adrRuangan R = L.first;
+    while (R != nullptr) {
+        printRuangan(R);
+        cout << endl;
+        R = R->next;
+    }
+}

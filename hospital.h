@@ -47,4 +47,16 @@ struct ListRuangan {
     adrRuangan first;
 };
 
+void createQueue(Queue &Q);
+bool isEmptyQueue(Queue Q);
+adrPasien allocatePasien(Pasien x);
+void deallocatePasien(adrPasien &P);
+void enqueue(Queue &Q, adrPasien P);
+void enqueuePrioritas(Queue &Q, adrPasien P);
+adrPasien dequeue(Queue &Q);
+adrPasien findPasien(Queue Q, int idPasien);
+adrPasien removePasien(Queue &Q, int idPasien);
+int countQueue(Queue Q);
+void printQueue(Queue Q);
+
 #endif

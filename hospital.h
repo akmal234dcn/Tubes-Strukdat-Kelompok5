@@ -25,6 +25,7 @@ struct Queue {
     adrPasien tail;
 };
 
+// ---------- PARENT : RUANGAN (MULTI LINGKED LIST) ----------
 struct Ruangan {
     int idRuang;
     string nama;

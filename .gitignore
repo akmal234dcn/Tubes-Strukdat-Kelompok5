@@ -1,0 +1,9 @@
+# Hasil compile Code::Blocks
+bin/
+obj/
+*.exe
+*.o
+
+# File setting lokal Code::Blocks
+*.layout
+*.depend

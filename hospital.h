@@ -59,4 +59,14 @@ adrPasien removePasien(Queue &Q, int idPasien);
 int countQueue(Queue Q);
 void printQueue(Queue Q);
 
+void createListRuangan(ListRuangan &L);
+bool isEmptyListRuangan(ListRuangan L);
+adrRuangan allocateRuangan(Ruangan x);
+void deallocateRuangan(adrRuangan &R);
+void insertLastRuangan(ListRuangan &L, adrRuangan R);
+adrRuangan findRuangan(ListRuangan L, int idRuang);
+adrRuangan deleteRuangan(ListRuangan &L, int idRuang);
+void printRuangan(adrRuangan R);
+void printAllRuangan(ListRuangan L);
+
 #endif

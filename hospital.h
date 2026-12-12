@@ -69,4 +69,13 @@ adrRuangan deleteRuangan(ListRuangan &L, int idRuang);
 void printRuangan(adrRuangan R);
 void printAllRuangan(ListRuangan L);
 
+bool slotTersedia(adrRuangan R);
+void daftarkanPasien(adrRuangan R, adrPasien P, bool darurat);
+void isiSlotKosong(adrRuangan R);
+adrPasien selesaikanPenanganan(adrRuangan R);
+void rujukPasien(ListRuangan &L, adrPasien P, int idTujuan);
+adrPasien pasienPulang(adrRuangan R, int idPasien);
+
+
+
 #endif

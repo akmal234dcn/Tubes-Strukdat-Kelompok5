@@ -25,6 +25,25 @@ struct Queue {
     adrPasien tail;
 };
 
+struct Ruangan {
+    int idRuang;
+    string nama;
+    string tipe;
+    int kapasitas;
+    int totalSelesai;
+};
 
+typedef struct elmRuangan *adrRuangan;
+
+struct elmRuangan {
+    Ruangan info;
+    Queue ditangani;
+    Queue antrian;
+    adrRuangan next;
+};
+
+struct ListRuangan {
+    adrRuangan first;
+};
 
 #endif

@@ -10,7 +10,7 @@ bool isEmptyQueue(Queue Q) {
 }
 
 adrPasien allocatePasien(Pasien x) {
-  adrPasien P = new ElmPasien;
+  adrPasien P = new elmPasien;
   P -> info = x;
   P -> next = nullptr;
   return P;
@@ -69,5 +69,55 @@ adrPasien findPasien(Queue Q, int idPasien) {
     return nullptr;
 }
 
+
+
+// Mengeluarkan pasien tertentu dari queue (misal pasien pulang)
+adrPasien removePasien(Queue &Q, int idPasien) {
+    if (isEmptyQueue(Q)) {
+        return nullptr;
+    }
+    if (Q.head->info.idPasien == idPasien) {
+        return dequeue(Q);
+    }
+    adrPasien prec = Q.head;
+    while (prec->next != nullptr && prec->next->info.idPasien != idPasien) {
+        prec = prec->next;
+    }
+    if (prec->next == nullptr) {
+        return nullptr;
+    }
+    adrPasien P = prec->next;
+    prec->next = P->next;
+    if (P == Q.tail) {
+        Q.tail = prec;
+    }
+    P->next = nullptr;
+    return P;
+}
+
+int countQueue(Queue Q) {
+    int n = 0;
+    adrPasien P = Q.head;
+    while (P != nullptr) {
+        n++;
+        P = P->next;
+    }
+    return n;
+}
+
+void printQueue(Queue Q) {
+    if (isEmptyQueue(Q)) {
+        cout << "(kosong)";
+        return;
+    }
+    adrPasien P = Q.head;
+    while (P != nullptr) {
+        cout << "[" << P->info.idPasien << "] " << P->info.nama;
+        if (P->next != nullptr) {
+            cout << " -> ";
+        }
+        P = P->next;
+    }
+}
 
 

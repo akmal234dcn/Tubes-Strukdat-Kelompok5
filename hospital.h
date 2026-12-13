@@ -77,5 +77,6 @@ void rujukPasien(ListRuangan &L, adrPasien P, int idTujuan);
 adrPasien pasienPulang(adrRuangan R, int idPasien);
 bool cariPasienGlobal(ListRuangan L, int idPasien);
 void tampilkanRuanganPenuh(ListRuangan L);
+bool updateKapasitasKamar(adrRuangan R, int kapasitasBaru);
 
 #endif

@@ -218,3 +218,58 @@ void printAllRuangan(ListRuangan L) {
         R = R->next;
     }
 }
+
+
+
+
+
+
+
+
+
+bool cariPasienGlobal(ListRuangan L, int idPasien) {
+    adrRuangan R = L.first;
+    while (R != nullptr) {
+        adrPasien P = findPasien(R->ditangani, idPasien);
+        if (P != nullptr) {
+            cout << "Pasien [" << P->info.idPasien << "] " << P->info.nama
+                 << " | Keluhan: " << P->info.keluhan << endl;
+            cout << "Lokasi : " << R->info.nama << endl;
+            cout << "Status : sedang ditangani" << endl;
+            return true;
+        }
+        P = R->antrian.head;
+        int posisi = 1;
+        while (P != nullptr) {
+            if (P->info.idPasien == idPasien) {
+                cout << "Pasien [" << P->info.idPasien << "] " << P->info.nama
+                     << " | Keluhan: " << P->info.keluhan << endl;
+                cout << "Lokasi : " << R->info.nama << endl;
+                cout << "Status : menunggu, antrian ke-" << posisi << endl;
+                return true;
+            }
+            posisi++;
+            P = P->next;
+        }
+        R = R->next;
+    }
+    return false;
+}
+
+
+void tampilkanRuanganPenuh(ListRuangan L) {
+    adrRuangan R = L.first;
+    bool ada = false;
+    while (R != nullptr) {
+        if (!slotTersedia(R) && !isEmptyQueue(R->antrian)) {
+            cout << "- " << R->info.nama << " : " << countQueue(R->antrian)
+                 << " pasien menunggu" << endl;
+            ada = true;
+        }
+        R = R->next;
+    }
+    if (!ada) {
+        cout << "Tidak ada ruangan yang penuh. Semua aman." << endl;
+    }
+}
+

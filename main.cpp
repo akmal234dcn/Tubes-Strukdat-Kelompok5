@@ -1,5 +1,165 @@
 #include "hospital.h"
 
+int nextIdPasien = 1;
+
+/* ---------- Helper input ---------- */
+int inputInt(string pesan) {
+    string s;
+    while (true) {
+        cout << pesan;
+        getline(cin, s);
+        bool valid = !s.empty();
+        int i = 0;
+        if (valid && s[0] == '-') {
+            i = 1;
+            valid = s.length() > 1;
+        }
+        for (; valid && i < (int)s.length(); i++) {
+            if (s[i] < '0' || s[i] > '9') {
+                valid = false;
+            }
+        }
+        if (valid) {
+            return stoi(s);
+        }
+        cout << "Input harus berupa angka." << endl;
+    }
+}
+
+string inputString(string pesan) {
+    string s;
+    do {
+        cout << pesan;
+        getline(cin, s);
+    } while (s.empty());
+    return s;
+}
+
+/* ---------- Data contoh ---------- */
+void tambahRuanganContoh(ListRuangan &L, int id, string nama, string tipe, int kapasitas) {
+    Ruangan r;
+    r.idRuang = id;
+    r.nama = nama;
+    r.tipe = tipe;
+    r.kapasitas = kapasitas;
+    r.totalSelesai = 0;
+    insertLastRuangan(L, allocateRuangan(r));
+}
+
+void tambahPasienContoh(ListRuangan &L, int idRuang, string nama, string keluhan) {
+    Pasien p;
+    p.idPasien = nextIdPasien++;
+    p.nama = nama;
+    p.keluhan = keluhan;
+    daftarkanPasien(findRuangan(L, idRuang), allocatePasien(p), false);
+}
+
+void isiDataContoh(ListRuangan &L) {
+    tambahRuanganContoh(L, 101, "GP's Office 1", "GP's Office", 1);
+    tambahRuanganContoh(L, 201, "Pharmacy 1", "Pharmacy", 1);
+    tambahRuanganContoh(L, 301, "Ward 1", "Ward", 3);
+
+    tambahPasienContoh(L, 101, "Budi", "Lightheadedness");
+    tambahPasienContoh(L, 101, "Citra", "Mock Star");
+    tambahPasienContoh(L, 101, "Dimas", "Bloaty Head");
+    tambahPasienContoh(L, 201, "Eka", "Lightheadedness");
+    tambahPasienContoh(L, 301, "Fajar", "Shock Horror");
+}
+
+/* ---------- Aksi menu ---------- */
+void menuTambahRuangan(ListRuangan &L) {
+    Ruangan r;
+    r.idRuang = inputInt("ID Ruangan       : ");
+    if (findRuangan(L, r.idRuang) != nullptr) {
+        cout << "ID ruangan sudah dipakai." << endl;
+        return;
+    }
+    r.nama = inputString("Nama Ruangan     : ");
+    cout << "Tipe Ruangan:" << endl;
+    cout << "  1. GP's Office" << endl;
+    cout << "  2. General Diagnosis" << endl;
+    cout << "  3. Pharmacy" << endl;
+    cout << "  4. Ward" << endl;
+    int tipe = inputInt("Pilih tipe       : ");
+    if (tipe == 1) {
+        r.tipe = "GP's Office";
+    } else if (tipe == 2) {
+        r.tipe = "General Diagnosis";
+    } else if (tipe == 3) {
+        r.tipe = "Pharmacy";
+    } else if (tipe == 4) {
+        r.tipe = "Ward";
+    } else {
+        cout << "Tipe tidak valid." << endl;
+        return;
+    }
+    if (r.tipe == "Ward") {
+        r.kapasitas = inputInt("Jumlah Ranjang   : ");
+        if (r.kapasitas < 1) {
+            cout << "Jumlah ranjang minimal 1." << endl;
+            return;
+        }
+    } else {
+        r.kapasitas = 1;
+    }
+    r.totalSelesai = 0;
+    insertLastRuangan(L, allocateRuangan(r));
+    cout << "Ruangan " << r.nama << " berhasil ditambahkan (kapasitas "
+         << r.kapasitas << ")." << endl;
+}
+
+void menuHapusRuangan(ListRuangan &L) {
+    int id = inputInt("ID Ruangan yang dihapus: ");
+    adrRuangan R = findRuangan(L, id);
+    if (R == nullptr) {
+        cout << "Ruangan tidak ditemukan." << endl;
+        return;
+    }
+    if (!isEmptyQueue(R->ditangani) || !isEmptyQueue(R->antrian)) {
+        cout << "Ruangan masih berisi pasien, tidak bisa dihapus." << endl;
+        return;
+    }
+    R = deleteRuangan(L, id);
+    cout << "Ruangan " << R->info.nama << " berhasil dihapus." << endl;
+    deallocateRuangan(R);
+}
+
+/* ---------- Program utama ---------- */
 int main() {
+    ListRuangan L;
+    createListRuangan(L);
+
+    cout << "========================================" << endl;
+    cout << "   TWO POINT HOSPITAL - PATIENT QUEUE   " << endl;
+    cout << "========================================" << endl;
+    string jawab = inputString("Gunakan data contoh? (y/n): ");
+    if (jawab == "y" || jawab == "Y") {
+        isiDataContoh(L);
+        cout << "Data contoh dimuat." << endl;
+    }
+
+    int pilihan;
+    do {
+        cout << endl;
+        cout << "=== MENU RUMAH SAKIT ===" << endl;
+        cout << "1. Tambah Ruangan" << endl;
+        cout << "2. Hapus Ruangan" << endl;
+        cout << "3. Lihat Semua Ruangan & Antrian" << endl;
+        cout << "0. Keluar" << endl;
+        pilihan = inputInt("Pilihan: ");
+        cout << endl;
+
+        if (pilihan == 1) {
+            menuTambahRuangan(L);
+        } else if (pilihan == 2) {
+            menuHapusRuangan(L);
+        } else if (pilihan == 3) {
+            printAllRuangan(L);
+        } else if (pilihan != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilihan != 0);
+
+    cout << "Program selesai." << endl;
     return 0;
 }

@@ -219,12 +219,59 @@ void printAllRuangan(ListRuangan L) {
     }
 }
 
+bool slotTersedia(adrRuangan R) {
+    return countQueue(R->ditangani) < R->info.kapasitas;
+}
 
+void daftarkanPasien(adrRuangan R, adrPasien P, bool darurat) {
+    if (slotTersedia(R) && isEmptyQueue(R->antrian)) {
+        enqueue(R->ditangani, P);
+        cout << P->info.nama << " langsung ditangani di " << R->info.nama << "." << endl;
+    } else if (darurat) {
+        enqueuePrioritas(R->antrian, P);
+        cout << "Ruangan penuh. " << P->info.nama
+             << " (DARURAT) masuk ke DEPAN antrian " << R->info.nama << "." << endl;
+    } else {
+        enqueue(R->antrian, P);
+        cout << "Ruangan penuh. " << P->info.nama
+             << " masuk antrian " << R->info.nama
+             << " di posisi ke-" << countQueue(R->antrian) << "." << endl;
+    }
+}
 
+void isiSlotKosong(adrRuangan R) {
+    while (slotTersedia(R) && !isEmptyQueue(R->antrian)) {
+        adrPasien P = dequeue(R->antrian);
+        enqueue(R->ditangani, P);
+        cout << P->info.nama << " dipanggil dari antrian dan mulai ditangani." << endl;
+    }
+}
 
+adrPasien selesaikanPenanganan(adrRuangan R) {
+    if (isEmptyQueue(R->ditangani)) {
+        return nullptr;
+    }
+    adrPasien P = dequeue(R->ditangani);
+    R->info.totalSelesai++;
+    cout << P->info.nama << " selesai ditangani di " << R->info.nama << "." << endl;
+    isiSlotKosong(R);
+    return P;
+}
 
+void rujukPasien(ListRuangan &L, adrPasien P, int idTujuan) {
+    adrRuangan tujuan = findRuangan(L, idTujuan);
+    if (tujuan == nullptr) {
+        cout << "Ruangan tujuan tidak ditemukan. " << P->info.nama << " pulang." << endl;
+        deallocatePasien(P);
+        return;
+    }
+    cout << P->info.nama << " dirujuk ke " << tujuan->info.nama << "." << endl;
+    daftarkanPasien(tujuan, P, false);
+}
 
-
+adrPasien pasienPulang(adrRuangan R, int idPasien) {
+    return removePasien(R->antrian, idPasien);
+}
 
 
 bool cariPasienGlobal(ListRuangan L, int idPasien) {

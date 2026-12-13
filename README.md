@@ -14,6 +14,7 @@ pasien yang sedang ditangani dan pasien yang menunggu giliran.
 - Saat pasien selesai ditangani, pasien terdepan di antrian otomatis masuk.
 - Pasien yang selesai bisa dirujuk ke ruangan lain atau pulang.
 - Pasien darurat masuk ke depan antrian.
+- Kapasitas ruangan bisa diubah setelah ruangan dibuat.
 
 Data hanya disimpan selama program berjalan.
 
@@ -30,6 +31,7 @@ Data hanya disimpan selama program berjalan.
 | 7 | Cari pasien berdasarkan ID |
 | 8 | Pasien meninggalkan antrian |
 | 9 | Cek ruangan yang penuh dan masih ada antriannya |
+| 10 | Update kapasitas ruangan (pasien di antrian langsung mengisi slot baru, ditolak kalau lebih kecil dari pasien yang sedang ditangani) |
 | 0 | Keluar |
 
 ## Struktur Data

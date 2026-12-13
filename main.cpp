@@ -195,13 +195,14 @@ void menuUpdateRuangan(ListRuangan &L){
     adrRuangan R = findRuangan(L, id);
     if (R == nullptr){
         cout << "Ruangan tidak ditemukan." << endl;
+        return;
     }
     cout << "Kapasitas saat ini: " << R->info.kapasitas
          << " (sedang ditangani: " << countQueue(R->ditangani) << ")" << endl;
 
     int kapasitas = inputInt("Jumlah kapasitas baru: ");
     if (kapasitas < 1){
-       cout << "Jumlah ranjang minimal 1." << endl;
+        cout << "Kapasitas minimal 1." << endl;
         return;
     }
     if (updateKapasitasKamar(R, kapasitas)) {

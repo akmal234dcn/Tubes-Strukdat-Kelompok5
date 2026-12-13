@@ -162,6 +162,57 @@ void menuSelesaikanPenanganan(ListRuangan &L) {
     }
 }
 
+void menuCariPasien(ListRuangan L) {
+    int id = inputInt("ID Pasien : ");
+    if (!cariPasienGlobal(L, id)) {
+        cout << "Pasien tidak ditemukan di ruangan mana pun." << endl;
+    }
+}
+
+void menuPasienPulang(ListRuangan &L) {
+    int idRuang = inputInt("ID Ruangan : ");
+    adrRuangan R = findRuangan(L, idRuang);
+    if (R == nullptr) {
+        cout << "Ruangan tidak ditemukan." << endl;
+        return;
+    }
+    cout << "Antrian saat ini: ";
+    printQueue(R->antrian);
+    cout << endl;
+    int idPasien = inputInt("ID Pasien yang pulang : ");
+    adrPasien P = pasienPulang(R, idPasien);
+    if (P == nullptr) {
+        cout << "Pasien tidak ada di antrian ruangan ini." << endl;
+        return;
+    }
+    cout << P->info.nama << " menunggu terlalu lama dan meninggalkan rumah sakit." << endl;
+    deallocatePasien(P);
+}
+
+
+void menuUpdateRuangan(ListRuangan &L){
+    int id = inputInt("ID Ruangan yang diupdate: ");
+    adrRuangan R = findRuangan(L, id);
+    if (R == nullptr){
+        cout << "Ruangan tidak ditemukan." << endl;
+    }
+    cout << "Kapasitas saat ini: " << R->info.kapasitas
+         << " (sedang ditangani: " << countQueue(R->ditangani) << ")" << endl;
+
+    int kapasitas = inputInt("Jumlah kapasitas baru: ");
+    if (kapasitas < 1){
+       cout << "Jumlah ranjang minimal 1." << endl;
+        return;
+    }
+    if (updateKapasitasKamar(R, kapasitas)) {
+        cout << "Kapasitas " << R->info.nama << " berhasil diupdate menjadi "
+             << kapasitas << "." << endl;
+    } else {
+        cout << "Gagal: kapasitas baru lebih kecil dari jumlah pasien yang sedang ditangani ("
+             << countQueue(R->ditangani) << ")." << endl;
+    }
+}
+
 
 /* ---------- Program utama ---------- */
 int main() {
@@ -187,6 +238,10 @@ int main() {
         cout << "4. Daftarkan Pasien" << endl;
         cout << "5. Daftarkan Pasien Darurat" << endl;
         cout << "6. Selesaikan Penanganan Pasien" << endl;
+        cout << "7. Cari Pasien" << endl;
+        cout << "8. Pasien Meninggalkan Antrian" << endl;
+        cout << "9. Cek Ruangan Penuh" << endl;
+        cout << "10.Update Kapasitas Ruangan" << endl;
         cout << "0. Keluar" << endl;
         pilihan = inputInt("Pilihan: ");
         cout << endl;
@@ -203,6 +258,14 @@ int main() {
             menuDaftarkanPasien(L, true);
         } else if (pilihan == 6) {
             menuSelesaikanPenanganan(L);
+        } else if (pilihan == 7) {
+            menuCariPasien(L);
+        } else if (pilihan == 8) {
+            menuPasienPulang(L);
+        } else if (pilihan == 9) {
+            tampilkanRuanganPenuh(L);
+        } else if (pilihan == 10) {
+            menuUpdateRuangan(L);
         } else if (pilihan != 0) {
             cout << "Pilihan tidak valid." << endl;
         }

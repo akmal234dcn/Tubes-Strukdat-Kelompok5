@@ -75,7 +75,7 @@ void isiSlotKosong(adrRuangan R);
 adrPasien selesaikanPenanganan(adrRuangan R);
 void rujukPasien(ListRuangan &L, adrPasien P, int idTujuan);
 adrPasien pasienPulang(adrRuangan R, int idPasien);
-
-
+bool cariPasienGlobal(ListRuangan L, int idPasien);
+void tampilkanRuanganPenuh(ListRuangan L);
 
 #endif

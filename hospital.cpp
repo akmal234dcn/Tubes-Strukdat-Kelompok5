@@ -320,3 +320,14 @@ void tampilkanRuanganPenuh(ListRuangan L) {
     }
 }
 
+
+
+bool updateKapasitasKamar(adrRuangan R, int kapasitasBaru){
+    if (kapasitasBaru < countQueue(R->ditangani)){
+        return false;
+    }
+
+    R->info.kapasitas = kapasitasBaru;
+    isiSlotKosong(R);
+    return true;
+}

@@ -124,6 +124,45 @@ void menuHapusRuangan(ListRuangan &L) {
     deallocateRuangan(R);
 }
 
+
+void menuDaftarkanPasien(ListRuangan &L, bool darurat) {
+    int id = inputInt("ID Ruangan tujuan : ");
+    adrRuangan R = findRuangan(L, id);
+    if (R == nullptr) {
+        cout << "Ruangan tidak ditemukan." << endl;
+        return;
+    }
+    Pasien p;
+    p.idPasien = nextIdPasien++;
+    p.nama = inputString("Nama Pasien       : ");
+    p.keluhan = inputString("Keluhan/Penyakit  : ");
+    cout << "ID Pasien otomatis: " << p.idPasien << endl;
+    daftarkanPasien(R, allocatePasien(p), darurat);
+}
+
+void menuSelesaikanPenanganan(ListRuangan &L) {
+    int id = inputInt("ID Ruangan : ");
+    adrRuangan R = findRuangan(L, id);
+    if (R == nullptr) {
+        cout << "Ruangan tidak ditemukan." << endl;
+        return;
+    }
+    adrPasien P = selesaikanPenanganan(R);
+    if (P == nullptr) {
+        cout << "Tidak ada pasien yang sedang ditangani di ruangan ini." << endl;
+        return;
+    }
+    string jawab = inputString("Rujuk " + P->info.nama + " ke ruangan lain? (y/n): ");
+    if (jawab == "y" || jawab == "Y") {
+        int idTujuan = inputInt("ID Ruangan tujuan: ");
+        rujukPasien(L, P, idTujuan);
+    } else {
+        cout << P->info.nama << " sembuh dan pulang." << endl;
+        deallocatePasien(P);
+    }
+}
+
+
 /* ---------- Program utama ---------- */
 int main() {
     ListRuangan L;
@@ -145,6 +184,9 @@ int main() {
         cout << "1. Tambah Ruangan" << endl;
         cout << "2. Hapus Ruangan" << endl;
         cout << "3. Lihat Semua Ruangan & Antrian" << endl;
+        cout << "4. Daftarkan Pasien" << endl;
+        cout << "5. Daftarkan Pasien Darurat" << endl;
+        cout << "6. Selesaikan Penanganan Pasien" << endl;
         cout << "0. Keluar" << endl;
         pilihan = inputInt("Pilihan: ");
         cout << endl;
@@ -155,6 +197,12 @@ int main() {
             menuHapusRuangan(L);
         } else if (pilihan == 3) {
             printAllRuangan(L);
+        } else if (pilihan == 4) {
+            menuDaftarkanPasien(L, false);
+        } else if (pilihan == 5) {
+            menuDaftarkanPasien(L, true);
+        } else if (pilihan == 6) {
+            menuSelesaikanPenanganan(L);
         } else if (pilihan != 0) {
             cout << "Pilihan tidak valid." << endl;
         }
